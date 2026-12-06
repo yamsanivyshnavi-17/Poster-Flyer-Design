@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster & Flyer Design Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f4f8;
+    color: #222;
+}
+
+header {
+    background: #17172c;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+header span {
+    color: #c2a0ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #777;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.active {
+    background: #6b45d8;
+    color: white;
+}
+
+.secondary {
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 35px;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.editor {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    height: fit-content;
+    box-shadow: 0 5px 25px #0000000b;
+}
+
+.editor h2 {
+    margin-bottom: 20px;
+}
+
+.editor label {
+    display: block;
+    font-size: 13px;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.editor input, .editor textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+}
+
+.editor input:focus, .editor textarea:focus {
+    border-color: #7652df;
+}
+
+.editor textarea {
+    resize: vertical;
+}
+
+.editor input[type="color"] {
+    height: 45px;
+    padding: 4px;
+}
+
+.poster-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.poster {
+    width: 100%;
+    max-width: 430px;
+    min-height: 570px;
+    padding: 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: .4s;
+}
+
+/* MODERN DESIGN */
+
+.poster.modern {
+    color: white;
+    background:
+    radial-gradient(circle at 90% 10%, #b34bff, transparent 35%),
+    linear-gradient(145deg, #11152f, #342060, #11152f);
+    border-radius: 8px;
+}
+
+.modern .decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 2px solid #ffffff30;
+    border-radius: 50%;
+    top: -70px;
+    right: -55px;
+}
+
+.modern .tag {
+    color: #d6aaff;
+}
+
+.modern h1 {
+    color: #fff;
+}
+
+.modern .highlight {
+    color: #f5c75e;
+}
+
+.modern .details {
+    border-top: 1px solid #ffffff55;
+    border-bottom: 1px solid #ffffff55;
+}
+
+/* TRADITIONAL DESIGN */
+
+.poster.traditional {
+    color: #ffebc1;
+    background:
+    radial-gradient(circle at center, #8e302b, #541817 85%);
+    border: 9px double #d9a74f;
+    outline: 3px solid #7e5122;
+    outline-offset: -17px;
+    font-family: Georgia, serif;
+}
+
+.traditional .decoration {
+    position: absolute;
+    inset: 15px;
+    border: 1px solid #e3bb69;
+    pointer-events: none;
+}
+
+.traditional .tag {
+    color: #eecb83;
+    letter-spacing: 4px;
+}
+
+.traditional h1 {
+    color: #ffe1a0;
+    font-family: Georgia, serif;
+}
+
+.traditional .highlight {
+    color: #ffd276;
+}
+
+.traditional .details {
+    border-top: 1px solid #e8bf72;
+    border-bottom: 1px solid #e8bf72;
+}
+
+.poster .symbol {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.poster .tag {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.poster h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.12;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.poster .description {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+.poster .details {
+    padding: 15px 0;
+    margin: 15px 0;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.poster .footer {
+    font-size: 12px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.download {
+    background: #6b45d8;
+    color: white;
+    margin-top: 20px;
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width: 750px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .poster, .poster * {
+        visibility: visible;
+    }
+
+    .poster {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Creative<span>Studio.</span></h2>
+    <p>Poster Design Project</p>
+</header>
+
+<section class="hero">
+    <h1>Poster & Flyer Design Studio</h1>
+    <p>Create beautiful promotional posters in your own style.</p>
+</section>
+
+<div class="controls">
+    <button class="active" id="modernBtn"
+    onclick="changeStyle('modern')">Modern Design</button>
+
+    <button class="secondary" id="traditionalBtn"
+    onclick="changeStyle('traditional')">Traditional Design</button>
+</div>
+
+<div class="main">
+
+    <div class="editor">
+        <h2>Customize Poster</h2>
+
+        <label>Event Title</label>
+        <input id="titleInput" value="CREATIVE FEST">
+
+        <label>Event Description</label>
+        <textarea id="descInput" rows="3">An amazing celebration of art, music, creativity and culture.</textarea>
+
+        <label>Date</label>
+        <input id="dateInput" value="25 DECEMBER 2026">
+
+        <label>Time</label>
+        <input id="timeInput" value="10:00 AM ONWARDS">
+
+        <label>Venue</label>
+        <input id="venueInput" value="Hyderabad, Telangana">
+
+        <label>Organizer</label>
+        <input id="orgInput" value="CREATIVE STUDIO">
+
+        <label>Choose Background Color</label>
+        <input type="color" id="colorInput" value="#33205c">
+
+        <button class="download" onclick="window.print()">
+            Download / Print Poster
+        </button>
+    </div>
+
+    <div class="poster-area">
+
+        <div class="poster modern" id="poster">
+
+            <div class="decoration"></div>
+
+            <div class="tag">✦ YOU ARE INVITED ✦</div>
+
+            <div class="symbol" id="symbol">✦</div>
+
+            <h1 id="posterTitle">
+                CREATIVE <span class="highlight">FEST</span>
+            </h1>
+
+            <p class="description" id="posterDesc">
+                An amazing celebration of art, music,
+                creativity and culture.
+            </p>
+
+            <div class="details">
+                <p>📅 <span id="posterDate">25 DECEMBER 2026</span></p>
+                <p>⏰ <span id="posterTime">10:00 AM ONWARDS</span></p>
+                <p>📍 <span id="posterVenue">Hyderabad, Telangana</span></p>
+            </div>
+
+            <div class="footer">
+                ORGANIZED BY
+                <p id="posterOrg">CREATIVE STUDIO</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Creative Studio | Poster & Flyer Design Project</p>
+</footer>
+
+<script>
+
+const fields = [
+    ["titleInput", "posterTitle"],
+    ["descInput", "posterDesc"],
+    ["dateInput", "posterDate"],
+    ["timeInput", "posterTime"],
+    ["venueInput", "posterVenue"],
+    ["orgInput", "posterOrg"]
+];
+
+fields.forEach(([inputId, outputId]) => {
+
+    document.getElementById(inputId)
+    .addEventListener("input", function() {
+
+        document.getElementById(outputId).textContent =
+        this.value;
+
+    });
+
+});
+
+function changeStyle(style) {
+
+    const poster = document.getElementById("poster");
+
+    const modernBtn = document.getElementById("modernBtn");
+    const traditionalBtn = document.getElementById("traditionalBtn");
+
+    poster.classList.remove("modern", "traditional");
+    poster.classList.add(style);
+
+    modernBtn.className =
+    style === "modern" ? "active" : "secondary";
+
+    traditionalBtn.className =
+    style === "traditional" ? "active" : "secondary";
+
+    document.getElementById("symbol").textContent =
+    style === "modern" ? "✦" : "❀";
+
+    document.getElementById("colorInput").value =
+    style === "modern" ? "#33205c" : "#8e302b";
+
+    updateColor();
+}
+
+function updateColor() {
+
+    const color = document.getElementById("colorInput").value;
+
+    const poster = document.getElementById("poster");
+
+    if (poster.classList.contains("modern")) {
+        poster.style.background =
+        `radial-gradient(circle at 90% 10%, #b34bff, transparent 35%),
+        linear-gradient(145deg, #11152f, ${color}, #11152f)`;
+    } else {
+        poster.style.background =
+        `radial-gradient(circle at center, ${color}, #541817 85%)`;
+    }
+}
+
+document.getElementById("colorInput")
+.addEventListener("input", updateColor);
+
+</script>
+
+</body>
+</html>
